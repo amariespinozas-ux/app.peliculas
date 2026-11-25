@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}PequeCine{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="{{ url_for('inicio') }}" class="logo">
+        <span class="logo-icon">🍿</span>
+        <span>Peque<span class="logo-color">Cine</span></span>
+    </a>
+
+    <nav class="menu">
+        <a href="{{ url_for('inicio') }}" class="nav-link">
+            🏠 Inicio
+        </a>
+
+        <a href="{{ url_for('favoritos') }}" class="nav-link">
+            💗 Favoritos
+        </a>
+    </nav>
+
+    <div class="nav-decoration">
+        ⭐ ¡Diversión para todos!
+    </div>
+
+</header>
+
+<main class="container">
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+
+    <div class="footer-logo">
+        🍿 PequeCine
+    </div>
+
+    <p>Un mundo de aventuras, risas y diversión.</p>
+
+    <p class="footer-small">
+        Hecho con 💗 para los pequeños de la casa.
+    </p>
+
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>

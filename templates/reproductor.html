@@ -1,0 +1,54 @@
+
+{% extends "base.html" %}
+
+{% block title %}Ver {{ contenido.titulo }} | PequeCine{% endblock %}
+
+{% block content %}
+
+<section class="player-page">
+
+    <a href="{{ url_for('detalle', id=contenido.id) }}"
+       class="back-link">
+        ← Volver a los detalles
+    </a>
+
+    <h1>{{ contenido.emoji }} {{ contenido.titulo }}</h1>
+
+    <div class="video-container">
+
+        {% if contenido.video_url %}
+
+            <iframe
+                src="{{ contenido.video_url }}"
+                title="{{ contenido.titulo }}"
+                allowfullscreen
+                loading="lazy">
+            </iframe>
+
+        {% else %}
+
+            <div class="video-placeholder">
+                <span>🍿</span>
+                <h2>¡Próximamente!</h2>
+                <p>
+                    Este contenido todavía no tiene un vídeo
+                    disponible para reproducir.
+                </p>
+                <p>
+                    Estamos preparando el acceso a contenido
+                    oficial y autorizado.
+                </p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <div class="player-description">
+        <h3>{{ contenido.titulo }}</h3>
+        <p>{{ contenido.descripcion }}</p>
+    </div>
+
+</section>
+
+{% endblock %}

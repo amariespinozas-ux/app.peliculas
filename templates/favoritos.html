@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Mis favoritos | PequeCine{% endblock %}
+
+{% block content %}
+
+<section class="catalog favorites-page">
+
+    <div class="section-title">
+        <h1>❤️ Mis favoritos</h1>
+        <p>Aquí encontrarás tus contenidos preferidos.</p>
+    </div>
+
+    <div class="movie-grid" id="favorites-grid">
+
+        {% for contenido in contenidos %}
+
+        <article class="movie-card" data-favorite-card="{{ contenido.id }}">
+
+            <div class="poster" style="--poster-color: {{ contenido.color }}">
+
+                <span class="poster-emoji">
+                    {{ contenido.emoji }}
+                </span>
+
+                <button class="favorite-btn active" data-favorite="{{ contenido.id }}">
+                    ♥
+                </button>
+
+                <span class="poster-type">
+                    {{ contenido.tipo }}
+                </span>
+
+            </div>
+
+            <div class="movie-info">
+                <h3>{{ contenido.titulo }}</h3>
+                <p>{{ contenido.categoria }}</p>
+
+                <a href="{{ url_for('detalle', id=contenido.id) }}" class="details-btn">
+                    Ver contenido →
+                </a>
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+    <div id="empty-favorites" class="empty-message" hidden>
+        <span>🥺</span>
+        <h2>Aún no tienes favoritos</h2>
+        <p>¡Agrega tus dibujos animados preferidos!</p>
+        <a href="{{ url_for('inicio') }}" class="main-btn">
+            Explorar catálogo
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}

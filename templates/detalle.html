@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}{{ contenido.titulo }} | PequeCine{% endblock %}
+
+{% block content %}
+
+<section class="detail-page">
+
+    <a href="{{ url_for('inicio') }}" class="back-link">
+        ← Volver al inicio
+    </a>
+
+    <div class="detail-card">
+
+        <div class="detail-poster" style="--poster-color: {{ contenido.color }}">
+            <span>{{ contenido.emoji }}</span>
+        </div>
+
+        <div class="detail-info">
+
+            <span class="hero-label">🌟 DESCUBRE ESTA HISTORIA</span>
+
+            <h1>{{ contenido.titulo }}</h1>
+
+            <div class="tags">
+                <span>{{ contenido.tipo }}</span>
+                <span>{{ contenido.categoria }}</span>
+                <span>Edad: {{ contenido.edad }}</span>
+            </div>
+
+            <h3>Sobre este contenido</h3>
+
+            <p>{{ contenido.descripcion }}</p>
+
+            <a href="{{ url_for('reproductor', id=contenido.id) }}" class="main-btn">
+                ▶ Ver ahora
+            </a>
+
+            <button class="favorite-btn detail-favorite" data-favorite="{{ contenido.id }}">
+                ♡ Agregar a favoritos
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
