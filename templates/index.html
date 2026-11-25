@@ -5,10 +5,14 @@
 
 {% block content %}
 
+<!-- BANNER PRINCIPAL -->
 <section class="hero">
 
     <div class="hero-content">
-        <span class="hero-label">🌈 BIENVENIDOS A PEQUECINE</span>
+
+        <span class="hero-label">
+            🌈 BIENVENIDOS A PEQUECINE
+        </span>
 
         <h1>
             ¡Prepárate para un mundo de
@@ -23,28 +27,43 @@
         <a href="#catalogo" class="hero-button">
             🍿 Explorar películas
         </a>
+
     </div>
 
     <div class="hero-illustration">
+
         <span class="hero-star star-one">⭐</span>
         <span class="hero-star star-two">✨</span>
         <span class="hero-character">🦄</span>
         <span class="hero-cloud">☁️</span>
+
     </div>
 
 </section>
 
 
+<!-- CATÁLOGO DE PELÍCULAS -->
 <section class="catalog" id="catalogo">
 
     <div class="section-title">
-        <span class="section-label">🎈 ¡HORA DE DIVERTIRSE!</span>
+
+        <span class="section-label">
+            🎈 ¡HORA DE DIVERTIRSE!
+        </span>
+
         <h2>¿Qué quieres ver hoy? 🎬</h2>
-        <p>Encuentra tus dibujos animados favoritos.</p>
+
+        <p>
+            Encuentra tus dibujos animados favoritos.
+        </p>
+
     </div>
 
 
-    <form action="{{ url_for('inicio') }}" method="GET" class="filters">
+    <!-- BUSCADOR Y FILTROS -->
+    <form action="{{ url_for('inicio') }}"
+          method="GET"
+          class="filters">
 
         <input
             type="text"
@@ -54,57 +73,81 @@
         >
 
         <select name="categoria">
-            <option value="">🌈 Todas las categorías</option>
+
+            <option value="">
+                🌈 Todas las categorías
+            </option>
 
             {% for cat in categorias %}
-            <option value="{{ cat }}" {% if categoria == cat %}selected{% endif %}>
+
+            <option value="{{ cat }}"
+                {% if categoria == cat %}selected{% endif %}>
+
                 {{ cat }}
+
             </option>
+
             {% endfor %}
+
         </select>
 
-        <button type="submit" class="search-button">
+        <button type="submit">
             Buscar 🔍
         </button>
 
     </form>
 
 
+    <!-- TARJETAS DE PELÍCULAS -->
     <div class="movie-grid">
 
         {% for contenido in contenidos %}
 
         <article class="movie-card">
 
-            <div class="poster" style="--poster-color: {{ contenido.color }}">
+            <!-- IMAGEN CON COLOR -->
+            <div class="poster">
 
                 <span class="poster-emoji">
-                    {{ contenido.emoji }}
+                    {{ contenido['emoji'] }}
                 </span>
 
-                <button
-                    class="favorite-btn"
-                    data-favorite="{{ contenido.id }}"
-                    aria-label="Agregar a favoritos"
-                    type="button"
-                >
-                    ♡
-                </button>
-
                 <span class="poster-type">
-                    {{ contenido.tipo }}
+                    {{ contenido['tipo'] }}
                 </span>
 
             </div>
 
+
+            <!-- INFORMACIÓN -->
             <div class="movie-info">
 
-                <h3>{{ contenido.titulo }}</h3>
+                <h3>
+                    {{ contenido['titulo'] }}
+                </h3>
 
-                <p>🎨 {{ contenido.categoria }}</p>
+                <p>
+                    {{ contenido['descripcion'] }}
+                </p>
 
-                <a href="{{ url_for('detalle', id=contenido.id) }}" class="details-btn">
-                    ¡Ver ahora! →
+                <div class="tags">
+
+                    <span>
+                        🎬 {{ contenido['categoria'] }}
+                    </span>
+
+                    <span>
+                        👶 {{ contenido['edad'] }}
+                    </span>
+
+                </div>
+
+                <a
+                    href="{{ url_for('detalle', id=contenido['id']) }}"
+                    class="details-btn">
+
+                    Ver detalles 🍿
+
                 </a>
 
             </div>
@@ -114,12 +157,15 @@
         {% else %}
 
         <div class="empty-message">
-            <span>🔎</span>
-            <h3>¡Ups! No encontramos aventuras.</h3>
-            <p>Prueba con otro nombre o categoría.</p>
-            <a href="{{ url_for('inicio') }}" class="details-btn">
-                Ver todo el catálogo
-            </a>
+
+            <span>😢</span>
+
+            <h3>No encontramos películas</h3>
+
+            <p>
+                Intenta buscar otra película o categoría.
+            </p>
+
         </div>
 
         {% endfor %}

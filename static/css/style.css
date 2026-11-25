@@ -660,264 +660,145 @@ body {
 
 @keyframes flotar {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-15px); }
+    50% { transform: translateY(-15px); } 
 }
 
 
-/* TITULOS */
-
-.catalog {
-    padding: 15px 0 40px;
-}
-
-.section-title {
-    margin-bottom: 25px;
-}
-
-.section-label {
-    color: #F04455;
-    font-weight: 900;
-    font-size: 13px;
-    letter-spacing: 1px;
-}
-
-.section-title h2 {
-    color: #263653;
-    font-size: 30px;
-    font-weight: 900;
-    margin: 8px 0;
-}
-
-.section-title p {
-    color: #818ba0;
-    font-size: 16px;
-}
-
-
-/* BUSCADOR */
-
-.filters {
-    display: flex;
-    gap: 12px;
-    margin-bottom: 35px;
-    flex-wrap: wrap;
-}
-
-.filters input,
-.filters select {
-    flex: 1;
-    min-width: 180px;
-    padding: 15px 18px;
-    border: 2px solid #DDEEFF;
-    border-radius: 16px;
-    background: white;
-    font-family: inherit;
-    font-size: 14px;
-    outline: none;
-    color: #263653;
-}
-
-.filters input:focus,
-.filters select:focus {
-    border-color: #3185E8;
-}
-
-.search-button {
-    background: #F04455;
-    color: white;
-    border: none;
-    padding: 14px 25px;
-    border-radius: 16px;
-    font-weight: 900;
-    cursor: pointer;
-    transition: .25s;
-}
-
-.search-button:hover {
-    background: #d72e43;
-    transform: translateY(-3px);
-}
-
-
-/* TARJETAS */
+/* COLORES Y DISEÑO DE TARJETAS PEQUECINE */
 
 .movie-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
     gap: 25px;
 }
 
 .movie-card {
     background: white;
-    border-radius: 23px;
+    border-radius: 22px;
     overflow: hidden;
-    box-shadow: 0 6px 20px #26365312;
-    transition: .3s;
-    border: 2px solid transparent;
+    box-shadow: 0 6px 20px #3185e822;
+    transition: transform 0.3s ease;
 }
 
 .movie-card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 15px 30px #3185e825;
-    border-color: #75D9F5;
 }
+
+/* COLORES DE LOS POSTERS */
 
 .poster {
     height: 220px;
-    background: var(--poster-color, #75D9F5);
+    background: linear-gradient(
+        135deg,
+        #75D9F5,
+        #3185E8,
+        #F58DBB
+    );
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
-    overflow: hidden;
 }
 
 .poster-emoji {
-    font-size: 100px;
-    transition: .3s;
-}
-
-.movie-card:hover .poster-emoji {
-    transform: scale(1.15) rotate(-5deg);
-}
-
-.favorite-btn {
-    position: absolute;
-    top: 13px;
-    right: 13px;
-    width: 40px;
-    height: 40px;
-    border: none;
-    border-radius: 50%;
-    background: white;
-    color: #F58DBB;
-    font-size: 26px;
-    cursor: pointer;
-    box-shadow: 0 3px 10px #00000015;
-}
-
-.favorite-btn:hover {
-    background: #F58DBB;
-    color: white;
+    font-size: 95px;
+    animation: flotar 3s ease-in-out infinite;
 }
 
 .poster-type {
     position: absolute;
     bottom: 12px;
     left: 12px;
-    background: #FFFFFF;
+    background: #FFD447;
     color: #263653;
-    border-radius: 20px;
     padding: 6px 13px;
+    border-radius: 20px;
     font-size: 12px;
     font-weight: 900;
 }
 
-
-/* INFORMACIÓN */
+/* INFORMACIÓN DE LAS PELÍCULAS */
 
 .movie-info {
-    padding: 17px;
+    padding: 20px;
 }
 
 .movie-info h3 {
-    color: #263653;
-    font-size: 18px;
-    font-weight: 900;
-    margin-bottom: 7px;
+    color: #3185E8;
+    font-size: 20px;
+    margin-bottom: 10px;
 }
 
 .movie-info p {
-    color: #8993A8;
+    color: #777;
+    line-height: 1.6;
     font-size: 14px;
-    margin-bottom: 17px;
+    margin-bottom: 15px;
 }
 
+/* ETIQUETAS */
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.tags span {
+    background: #E5F6FF;
+    color: #3185E8;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* BOTÓN */
+
 .details-btn {
-    display: block;
-    background: #FFD447;
-    color: #263653;
-    padding: 11px;
-    border-radius: 13px;
-    text-align: center;
-    font-weight: 900;
+    display: inline-block;
+    background: #F04455;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 20px;
     text-decoration: none;
-    transition: .25s;
+    font-weight: 900;
+    transition: 0.3s;
 }
 
 .details-btn:hover {
-    background: #F58DBB;
-    color: white;
+    background: #3185E8;
 }
 
+/* ANIMACIÓN */
 
-/* SIN RESULTADOS */
+@keyframes flotar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* MENSAJE SIN RESULTADOS */
 
 .empty-message {
-    grid-column: 1 / -1;
     text-align: center;
-    background: white;
-    padding: 45px 20px;
-    border-radius: 25px;
-}
-
-.empty-message span {
-    font-size: 55px;
-}
-
-.empty-message h3 {
-    margin: 12px 0;
+    padding: 40px;
     color: #3185E8;
 }
 
-.empty-message p {
-    margin-bottom: 20px;
-    color: #8993A8;
-}
 
 
-/* RESPONSIVE */
 
-@media (max-width: 650px) {
-    .hero {
-        padding: 35px 25px;
-        min-height: 280px;
-    }
 
-    .hero-illustration {
-        display: none;
-    }
 
-    .hero h1 {
-        font-size: 33px;
-    }
 
-    .section-title h2 {
-        font-size: 24px;
-    }
 
-    .movie-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 13px;
-    }
 
-    .poster {
-        height: 165px;
-    }
 
-    .poster-emoji {
-        font-size: 75px;
-    }
 
-    .movie-info {
-        padding: 12px;
-    }
 
-    .movie-info h3 {
-        font-size: 15px;
-    }
-
-    .filters {
-        flex-direction: column;
-    }
-}

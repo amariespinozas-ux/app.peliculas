@@ -91,3 +91,14 @@ El reproductor está preparado para enlaces de vídeo autorizados. Los contenido
 ## Autor
 
 Proyecto académico de desarrollo web.
+## Instalación y ejecución
+
+1. Clonar el repositorio.
+2. Crear un entorno virtual:
+   python -m venv .venv
+3. Activar el entorno virtual.
+4. Instalar dependencias:
+   pip install -r requirements.txt
+5. Ejecutar la aplicación:
+   python app.py
+6. Abrir http://127.0.0.1:5000 en el navegador.
